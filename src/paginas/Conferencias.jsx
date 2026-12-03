@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { CONFERENCES, TRACKS } from '../../data/conferences';
-import { SPEAKERS } from '../../data/speakers';
-import { ClockIcon, MapPinIcon, SearchIcon } from '../common/Icons';
-import PhotoSlot from '../common/PhotoSlot';
+import { CONFERENCES, TRACKS } from '../datos/conferencias';
+import { SPEAKERS } from '../datos/ponentes';
+import { ClockIcon, MapPinIcon, SearchIcon } from '../componentes/comunes/Iconos';
+import EspacioFoto from '../componentes/comunes/EspacioFoto';
 
-export default function ConferencesSection({ onSelectConference }) {
+export default function Conferencias({ onSelectConference }) {
   const [activeTrack, setActiveTrack] = useState('todas');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -60,6 +60,49 @@ export default function ConferencesSection({ onSelectConference }) {
           </p>
         </div>
 
+        <div className="program-stats" aria-label="Datos del programa">
+          <article>
+            <strong>{CONFERENCES.length}</strong>
+            <span>sesiones en el programa</span>
+          </article>
+          <article>
+            <strong>{SPEAKERS.length}</strong>
+            <span>perfiles de ponentes</span>
+          </article>
+          <article>
+            <strong>{TRACKS.length - 1}</strong>
+            <span>ejes temáticos</span>
+          </article>
+        </div>
+
+        <section className="program-themes" aria-labelledby="program-themes-title">
+          <div className="section-header">
+            <span className="section-eyebrow">Recorrido temático</span>
+            <h3 id="program-themes-title" className="section-title">
+              Cinco formas de llevar la IA a la práctica
+            </h3>
+          </div>
+          <div className="program-themes-grid">
+            {TRACKS.filter((track) => track.id !== 'todas').map((track) => {
+              const sessionCount = CONFERENCES.filter(
+                (conference) => conference.trackId === track.id,
+              ).length;
+
+              return (
+                <article
+                  key={track.id}
+                  className="program-theme-card"
+                  style={{ '--theme-color': track.color }}
+                >
+                  <span>{sessionCount} {sessionCount === 1 ? 'sesión' : 'sesiones'}</span>
+                  <h4>{track.label}</h4>
+                  <p>{track.description}</p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
         <div className="agenda-controls">
           <div className="track-filters" role="tablist" aria-label="Filtrar por eje temático">
             {TRACKS.map((track) => {
@@ -114,7 +157,7 @@ export default function ConferencesSection({ onSelectConference }) {
 
               return (
                 <article key={conf.id} className="conf-card">
-                  <PhotoSlot
+                  <EspacioFoto
                     src={conf.photo}
                     alt={conf.photoCaption || conf.title}
                     placeholderTitle="Foto de la conferencia"
@@ -161,7 +204,7 @@ export default function ConferencesSection({ onSelectConference }) {
                     <div className="conf-footer">
                       {speaker && (
                         <div className="conf-speaker">
-                          <PhotoSlot
+                          <EspacioFoto
                             src={speaker.photo}
                             alt={`Foto de ${speaker.name}`}
                             initials={speaker.initials}

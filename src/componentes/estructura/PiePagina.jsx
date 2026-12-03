@@ -1,7 +1,15 @@
 import React from 'react';
-import { EVENT_INFO } from '../../data/eventInfo';
+import { EVENT_INFO } from '../../datos/evento';
 
-export default function Footer() {
+const FOOTER_LINKS = [
+  { id: 'resumen', label: 'Resumen' },
+  { id: 'conferencias', label: 'Conferencias' },
+  { id: 'speakers', label: 'Ponentes' },
+  { id: 'galeria', label: 'Galería' },
+  { id: 'campus', label: 'Sede y Campus' },
+];
+
+export default function PiePagina({ onNavigate }) {
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -24,11 +32,11 @@ export default function Footer() {
         </div>
 
         <div className="footer-links">
-          <a href="#sobre">Resumen</a>
-          <a href="#conferencias">Conferencias</a>
-          <a href="#speakers">Ponentes</a>
-          <a href="#galeria">Galería</a>
-          <a href="#campus">Sede y Campus</a>
+          {FOOTER_LINKS.map((link) => (
+            <button key={link.id} type="button" onClick={() => onNavigate(link.id)}>
+              {link.label}
+            </button>
+          ))}
           <a href={`mailto:${EVENT_INFO.email}`}>{EVENT_INFO.email}</a>
         </div>
       </div>

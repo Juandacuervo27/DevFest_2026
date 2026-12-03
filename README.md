@@ -14,7 +14,9 @@ npm ci
 npm run dev
 ```
 
-Vite muestra en la terminal la dirección local para abrir el sitio.
+Abre en el navegador la dirección que muestra Vite (normalmente `http://localhost:5173/`).
+No abras `index.html` directamente ni uses Live Server: React y JSX necesitan que Vite
+procese el punto de entrada de la aplicación.
 
 ## Comandos
 
@@ -30,23 +32,28 @@ Vite muestra en la terminal la dirección local para abrir el sitio.
 public/
 └── images/
     ├── conferencias/   # Fotografías de las conferencias
-    ├── galeria/        # Fotografías generales del evento
+    ├── galeria/        # Fotografías del evento y de la universidad
     └── ponentes/       # Fotografías de los ponentes
 src/
-├── App.jsx             # Ensambla las secciones de la página
-├── main.jsx            # Punto de entrada de React
-├── components/
-│   ├── common/         # Elementos reutilizables
-│   ├── layout/         # Navegación y pie de página
-│   └── sections/       # Secciones principales del sitio
-├── data/               # Información del evento, charlas y ponentes
-└── styles/
-    └── global.css      # Estilos globales y de la página
+├── Aplicacion.jsx      # Ensambla la navegación y las páginas
+├── principal.jsx       # Punto de entrada de React
+├── componentes/
+│   ├── comunes/        # Fotos, iconos y modal de conferencia
+│   └── estructura/     # Navegación y pie de página
+├── datos/              # Información del evento, charlas y ponentes
+├── estilos/
+│   └── global.css      # Estilos globales
+└── paginas/            # Una página por cada pestaña
+    ├── Conferencias.jsx
+    ├── Galeria.jsx
+    ├── Ponentes.jsx
+    ├── Resumen.jsx
+    └── SedeCampus.jsx
 ```
 
 ## Fotografías
 
-Las rutas de las imágenes se configuran en `src/data/conferences.js`, `src/data/gallery.js` y `src/data/speakers.js`. Añade los archivos en las carpetas indicadas dentro de `public/images/`; si una imagen todavía no existe, el sitio muestra un marcador visual.
+Las rutas de las imágenes se configuran en los archivos de `src/datos/`. Añade los archivos en las carpetas indicadas dentro de `public/images/`; si una imagen todavía no existe, el sitio muestra un marcador visual.
 
 ## Producción
 

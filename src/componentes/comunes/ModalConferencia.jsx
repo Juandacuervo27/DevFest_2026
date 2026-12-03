@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
-import { SPEAKERS } from '../../data/speakers';
-import { CheckCircleIcon, ClockIcon, CloseIcon, MapPinIcon } from '../common/Icons';
-import PhotoSlot from '../common/PhotoSlot';
+import { SPEAKERS } from '../../datos/ponentes';
+import { CheckCircleIcon, ClockIcon, CloseIcon, MapPinIcon } from './Iconos';
+import EspacioFoto from './EspacioFoto';
 
-export default function ConferenceModal({ conference, onClose }) {
+export default function ModalConferencia({ conference, onClose }) {
   useEffect(() => {
     if (!conference) return undefined;
     const handleKeyDown = (event) => {
@@ -37,7 +37,7 @@ export default function ConferenceModal({ conference, onClose }) {
           <CloseIcon size={20} />
         </button>
 
-        <PhotoSlot
+        <EspacioFoto
           src={conference.photo}
           alt={conference.photoCaption || conference.title}
           placeholderTitle="Espacio para foto de la conferencia"
@@ -86,7 +86,7 @@ export default function ConferenceModal({ conference, onClose }) {
 
         {speaker && (
           <div className="modal-speaker-box">
-            <PhotoSlot
+            <EspacioFoto
               src={speaker.photo}
               alt={`Foto de ${speaker.name}`}
               initials={speaker.initials}

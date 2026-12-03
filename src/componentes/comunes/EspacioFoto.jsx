@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { CameraIcon } from './Icons';
+import { CameraIcon } from './Iconos';
 
-export default function PhotoSlot({
+export default function EspacioFoto({
   src,
   alt,
   placeholderTitle,
@@ -10,6 +10,7 @@ export default function PhotoSlot({
   initials,
   variant = 'landscape',
   className = '',
+  showPlaceholderText = true,
 }) {
   const [hasError, setHasError] = useState(false);
   const showImage = Boolean(src) && !hasError;
@@ -40,7 +41,7 @@ export default function PhotoSlot({
               <CameraIcon size={variant === 'avatar' ? 16 : 22} />
             )}
           </div>
-          {variant !== 'avatar' && (
+          {variant !== 'avatar' && showPlaceholderText && (
             <div className="photo-placeholder-copy">
               <strong>{placeholderTitle || 'Espacio para fotografía'}</strong>
               {placeholderHint && <span>{placeholderHint}</span>}

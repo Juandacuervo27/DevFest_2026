@@ -1,20 +1,28 @@
 import React, { useState } from 'react';
 
 const NAV_LINKS = [
-  { href: '#sobre', label: 'Resumen' },
-  { href: '#conferencias', label: 'Conferencias' },
-  { href: '#speakers', label: 'Ponentes' },
-  { href: '#galeria', label: 'Galería' },
-  { href: '#campus', label: 'Sede y Campus' },
+  { id: 'resumen', label: 'Resumen' },
+  { id: 'conferencias', label: 'Conferencias' },
+  { id: 'speakers', label: 'Ponentes' },
+  { id: 'galeria', label: 'Galería' },
+  { id: 'campus', label: 'Sede y Campus' },
 ];
 
-export default function Navbar() {
+export default function Navegacion({ activeTab, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a href="#inicio" className="brand" aria-label="Inicio DevFest Sabana 2026">
+        <button
+          type="button"
+          className="brand brand-button"
+          aria-label="Ir al resumen de DevFest Sabana 2026"
+          onClick={() => {
+            onNavigate('resumen');
+            setMenuOpen(false);
+          }}
+        >
           <span className="brand-dots" aria-hidden="true">
             <i className="dot dot-blue" />
             <i className="dot dot-red" />
@@ -24,18 +32,22 @@ export default function Navbar() {
           <span className="brand-text">
             <strong>DevFest</strong> <span className="brand-year">Sabana 2026</span>
           </span>
-        </a>
+        </button>
 
         <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="Navegación principal">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="nav-link"
-              onClick={() => setMenuOpen(false)}
+            <button
+              key={link.id}
+              type="button"
+              className={`nav-link ${activeTab === link.id ? 'is-active' : ''}`}
+              aria-current={activeTab === link.id ? 'page' : undefined}
+              onClick={() => {
+                onNavigate(link.id);
+                setMenuOpen(false);
+              }}
             >
               {link.label}
-            </a>
+            </button>
           ))}
         </nav>
 

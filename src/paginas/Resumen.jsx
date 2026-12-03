@@ -1,9 +1,17 @@
 import React from 'react';
-import { EVENT_INFO, HIGHLIGHTS } from '../../data/eventInfo';
-import { ArrowRightIcon, CalendarIcon, MapPinIcon, SparkIcon } from '../common/Icons';
+import { EVENT_INFO, HIGHLIGHTS } from '../datos/evento';
+import { GALLERY_PHOTOS } from '../datos/galeria';
+import {
+  ArrowRightIcon,
+  CalendarIcon,
+  MapPinIcon,
+  SparkIcon,
+} from '../componentes/comunes/Iconos';
+import EspacioFoto from '../componentes/comunes/EspacioFoto';
 
-export default function HeroSection() {
+export default function Resumen({ onNavigate }) {
   return (
+    <>
     <section id="inicio" className="hero">
       <div className="hero-bg-grid" aria-hidden="true" />
       <div className="hero-glow hero-glow-blue" aria-hidden="true" />
@@ -45,13 +53,21 @@ export default function HeroSection() {
           </div>
 
           <div className="hero-cta-group">
-            <a href="#conferencias" className="btn btn-primary">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => onNavigate('conferencias')}
+            >
               <span>Explorar Conferencias Realizadas</span>
               <ArrowRightIcon size={16} />
-            </a>
-            <a href="#speakers" className="btn btn-secondary">
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => onNavigate('speakers')}
+            >
               Conocer a los Ponentes
-            </a>
+            </button>
           </div>
         </div>
 
@@ -131,5 +147,39 @@ export default function HeroSection() {
         ))}
       </section>
     </section>
+
+    <section className="section event-story">
+      <div className="container">
+        <div className="section-header">
+          <span className="section-eyebrow">La experiencia</span>
+          <h2 className="section-title">Tecnología, aprendizaje y comunidad</h2>
+          <p className="section-description">
+            Una mirada a algunos de los espacios y momentos que hicieron parte de DevFest Sabana
+            2026.
+          </p>
+        </div>
+
+        <div className="event-moments-grid">
+          {GALLERY_PHOTOS.slice(0, 3).map((item) => (
+            <article key={item.id} className="event-moment-card">
+              <EspacioFoto
+                src={item.photo}
+                alt={item.title}
+                placeholderTitle={item.title}
+                placeholderHint={item.photo}
+                accent={item.accent}
+                variant="landscape"
+              />
+              <div className="event-moment-copy">
+                <span>{item.category}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    </>
   );
 }

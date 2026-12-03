@@ -1,8 +1,16 @@
 import React from 'react';
-import { CAMPUS_LOGISTICS, EVENT_INFO, RECAP_TIMELINE } from '../../data/eventInfo';
-import { MapPinIcon } from '../common/Icons';
+import {
+  CAMPUS_LOGISTICS,
+  EVENT_INFO,
+  RECAP_TIMELINE,
+} from '../datos/evento';
+import { GALLERY_PHOTOS } from '../datos/galeria';
+import { MapPinIcon } from '../componentes/comunes/Iconos';
+import EspacioFoto from '../componentes/comunes/EspacioFoto';
 
-export default function CampusSection() {
+const CAMPUS_PHOTOS = GALLERY_PHOTOS.filter((photo) => photo.collection === 'universidad');
+
+export default function SedeCampus() {
   return (
     <section id="campus" className="section">
       <div className="container">
@@ -14,6 +22,22 @@ export default function CampusSection() {
             conferencias y talleres entre el Edificio Ad Portas, K-Lab y laboratorios de
             Ingeniería.
           </p>
+        </div>
+
+        <div className="campus-photo-grid" aria-label="Fotografías de la Universidad de La Sabana">
+          {CAMPUS_PHOTOS.map((item) => (
+            <figure key={item.id} className="campus-photo-card">
+              <EspacioFoto
+                src={item.photo}
+                alt={item.title}
+                placeholderTitle={item.title}
+                placeholderHint={item.photo}
+                accent={item.accent}
+                variant="portrait"
+              />
+              <figcaption>{item.title}</figcaption>
+            </figure>
+          ))}
         </div>
 
         <div className="logistics-grid">

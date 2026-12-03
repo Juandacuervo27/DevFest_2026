@@ -1,10 +1,35 @@
 export const TRACKS = [
   { id: 'todas', label: 'Todas las charlas', color: '#4285F4' },
-  { id: 'agentes', label: 'Agentes & Orquestación', color: '#4285F4' },
-  { id: 'flujos', label: 'Automatización Empresarial', color: '#34A853' },
-  { id: 'devops', label: 'DevOps & MLOps', color: '#FBBC04' },
-  { id: 'industria', label: 'Edge AI & Visión', color: '#EA4335' },
-  { id: 'taller', label: 'Taller Práctico', color: '#34A853' },
+  {
+    id: 'agentes',
+    label: 'Agentes & Orquestación',
+    color: '#4285F4',
+    description: 'Diseño de agentes, coordinación de herramientas y experiencias de voz.',
+  },
+  {
+    id: 'flujos',
+    label: 'Automatización Empresarial',
+    color: '#34A853',
+    description: 'Integración de modelos, eventos y procesos de negocio.',
+  },
+  {
+    id: 'devops',
+    label: 'DevOps & MLOps',
+    color: '#FBBC04',
+    description: 'Pipelines, observabilidad y calidad de software asistidos por IA.',
+  },
+  {
+    id: 'industria',
+    label: 'Edge AI & Visión',
+    color: '#EA4335',
+    description: 'Visión por computador e inferencia en dispositivos de borde.',
+  },
+  {
+    id: 'taller',
+    label: 'Taller Práctico',
+    color: '#34A853',
+    description: 'Construcción y evaluación guiada de agentes en Python.',
+  },
 ];
 
 export const CONFERENCES = [

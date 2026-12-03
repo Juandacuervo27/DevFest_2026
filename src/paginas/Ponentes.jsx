@@ -1,8 +1,11 @@
 import React from 'react';
-import { SPEAKERS } from '../../data/speakers';
-import PhotoSlot from '../common/PhotoSlot';
+import { SPEAKERS } from '../datos/ponentes';
+import EspacioFoto from '../componentes/comunes/EspacioFoto';
 
-export default function SpeakersSection() {
+export default function Ponentes({ onNavigate }) {
+  const organizationCount = new Set(SPEAKERS.map((speaker) => speaker.organization)).size;
+  const cityCount = new Set(SPEAKERS.map((speaker) => speaker.city)).size;
+
   return (
     <section id="speakers" className="section section-alt">
       <div className="container">
@@ -15,10 +18,25 @@ export default function SpeakersSection() {
           </p>
         </div>
 
+        <div className="speaker-stats" aria-label="Datos de los ponentes">
+          <article>
+            <strong>{SPEAKERS.length}</strong>
+            <span>perfiles participantes</span>
+          </article>
+          <article>
+            <strong>{organizationCount}</strong>
+            <span>organizaciones representadas</span>
+          </article>
+          <article>
+            <strong>{cityCount}</strong>
+            <span>ciudades de procedencia</span>
+          </article>
+        </div>
+
         <div className="speakers-grid">
           {SPEAKERS.map((speaker) => (
             <article key={speaker.id} className="speaker-card">
-              <PhotoSlot
+              <EspacioFoto
                 src={speaker.photo}
                 alt={`Fotografía de ${speaker.name}`}
                 placeholderTitle={`Foto de ${speaker.name}`}
@@ -48,6 +66,23 @@ export default function SpeakersSection() {
             </article>
           ))}
         </div>
+
+        <aside className="speaker-program-callout">
+          <div>
+            <span className="section-eyebrow">Conecta con las ideas</span>
+            <h3>Explora las sesiones de cada ponente</h3>
+            <p>
+              Revisa los temas, formatos y espacios asociados a las charlas del programa.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => onNavigate('conferencias')}
+          >
+            Ver programa de conferencias
+          </button>
+        </aside>
       </div>
     </section>
   );
