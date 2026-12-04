@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { SPEAKERS } from '../../datos/ponentes';
-import { CheckCircleIcon, ClockIcon, CloseIcon, MapPinIcon } from './Iconos';
+import { ClockIcon, CloseIcon, MapPinIcon } from './Iconos';
 import EspacioFoto from './EspacioFoto';
 
 export default function ModalConferencia({ conference, onClose }) {
@@ -17,7 +17,9 @@ export default function ModalConferencia({ conference, onClose }) {
 
   if (!conference) return null;
 
-  const speaker = SPEAKERS.find((s) => s.id === conference.speakerId);
+  const speakers = (conference.speakerIds || [])
+    .map((speakerId) => SPEAKERS.find((speaker) => speaker.id === speakerId))
+    .filter(Boolean);
 
   return (
     <div
@@ -40,16 +42,16 @@ export default function ModalConferencia({ conference, onClose }) {
         <EspacioFoto
           src={conference.photo}
           alt={conference.photoCaption || conference.title}
-          placeholderTitle="Espacio para foto de la conferencia"
+          placeholderTitle="Fotografía de la sesión"
           placeholderHint={conference.photoCaption}
-          accent={speaker?.accent || '#4285F4'}
+          accent={speakers[0]?.accent || '#4285F4'}
           variant="landscape"
           className="modal-photo-frame"
         />
 
         <div className="modal-badges">
           <span className="format-badge">{conference.format}</span>
-          <span className="conf-level">{conference.level}</span>
+          <span className="conf-duration">{conference.duration}</span>
         </div>
 
         <h3 id="modal-conf-title" className="modal-title">
@@ -65,27 +67,17 @@ export default function ModalConferencia({ conference, onClose }) {
           </span>
         </div>
 
-        <p className="modal-abstract">{conference.abstract}</p>
+        {conference.summary && <p className="modal-abstract">{conference.summary}</p>}
 
-        <div className="modal-section">
-          <h4>Temas clave abordados</h4>
-          <ul className="learning-list">
-            {conference.keyTakeaways.map((item) => (
-              <li key={item}>
-                <CheckCircleIcon size={16} />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {conference.details && (
+          <section className="modal-session-details">
+            <h4>Qué se abordó</h4>
+            <p>{conference.details}</p>
+          </section>
+        )}
 
-        <div className="modal-section">
-          <h4>Enfoque técnico</h4>
-          <p className="modal-prereq">{conference.technicalFocus}</p>
-        </div>
-
-        {speaker && (
-          <div className="modal-speaker-box">
+        {speakers.map((speaker) => (
+          <div key={speaker.id} className="modal-speaker-box">
             <EspacioFoto
               src={speaker.photo}
               alt={`Foto de ${speaker.name}`}
@@ -97,9 +89,27 @@ export default function ModalConferencia({ conference, onClose }) {
             <div>
               <strong>{speaker.name}</strong>
               <p className="speaker-role">
-                {speaker.role} · {speaker.organization}
+                {[speaker.role, speaker.organization].filter(Boolean).join(' · ')}
               </p>
-              <p className="speaker-bio">{speaker.bio}</p>
+              {speaker.bio && <p className="speaker-bio">{speaker.bio}</p>}
+            </div>
+          </div>
+        ))}
+
+        {conference.resources?.length > 0 && (
+          <div className="modal-resources">
+            <strong>Recursos de la sesión</strong>
+            <div className="session-resources">
+              {conference.resources.map((resource) => (
+                <a
+                  key={resource.url}
+                  href={resource.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {resource.label} ↗
+                </a>
+              ))}
             </div>
           </div>
         )}

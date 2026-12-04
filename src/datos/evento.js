@@ -1,66 +1,104 @@
 export const EVENT_INFO = {
-  title: 'DevFest 2026',
-  edition: 'Memoria Oficial · Automatización con IA',
+  title: 'DevFest Bogotá 2026',
+  edition: 'Nuestra experiencia · Ficha del SENA',
   university: 'Universidad de La Sabana',
   campus: 'Campus Universitario del Puente del Común',
   city: 'Chía, Cundinamarca — Colombia',
   address: 'Autopista Norte Km 7, costado occidental, Chía',
-  date: '14 de noviembre de 2026',
-  timeRange: '8:00 a. m. – 6:00 p. m. (COT)',
-  organizer: 'GDG Sabana & Comunidad de Ingeniería Informática',
-  email: 'contacto@devfestsabana.org',
-  attendance: '650+ asistentes presenciales',
+  date: '28 de noviembre de 2026',
+  timeRange: '8:30 a. m. – 5:00 p. m.',
+  organizer: 'Google Developer Groups Bogotá',
+  officialUrl: 'https://devfest26.gdgbogota.com/',
 };
 
 export const HIGHLIGHTS = [
   {
-    number: '650+',
-    label: 'Asistentes Presenciales',
-    detail: 'Estudiantes, ingenieros e investigadores de Chía y Bogotá',
+    number: '27',
+    shortLabel: 'Sesiones',
+    label: 'Sesiones de la jornada',
+    detail: 'El programa reunió 15 ponencias, incluida la keynote, y 12 talleres',
   },
   {
-    number: '7',
-    label: 'Conferencias y Talleres',
-    detail: 'Sesiones prácticas sobre automatización real con IA',
+    number: '27',
+    shortLabel: 'Participantes',
+    label: 'Ponentes y talleristas',
+    detail: '27 personas compartieron sus conocimientos en las sesiones',
   },
   {
-    number: '4',
-    label: 'Rutas Temáticas',
-    detail: 'Agentes, Flujos Empresariales, DevOps y Edge AI',
+    number: '6',
+    shortLabel: 'Salas',
+    label: 'Salas utilizadas',
+    detail: 'La jornada ocupó el Auditorio David Mejía, Nexus y cuatro salones',
   },
   {
-    number: '10',
-    label: 'Horas de Jornada',
-    detail: 'Realizado en el Campus Puente del Común, La Sabana',
+    number: '2',
+    shortLabel: 'Formatos',
+    label: 'Formatos de sesión',
+    detail: 'El programa combinó ponencias y talleres prácticos',
   },
+];
+
+export const AGENDA_MOMENTS = [
+  { time: '08:30', endTime: '09:00', title: 'Registro de participantes', type: 'event' },
+  { time: '09:00', endTime: '09:30', title: 'Bienvenida & Keynote', type: 'sessions' },
+  { time: '09:30', endTime: '10:10', title: 'Sesiones y talleres en paralelo', type: 'sessions' },
+  { time: '10:15', endTime: '11:00', title: 'Ponencias · talleres en curso', type: 'sessions' },
+  { time: '11:00', endTime: '11:15', title: 'Descanso', type: 'break' },
+  { time: '11:15', endTime: '11:55', title: 'Sesiones y talleres en paralelo', type: 'sessions' },
+  { time: '12:00', endTime: '12:45', title: 'Ponencias · talleres en curso', type: 'sessions' },
+  { time: '13:00', endTime: '14:00', title: 'Almuerzo', type: 'break' },
+  { time: '14:00', endTime: '14:40', title: 'Sesiones y talleres en paralelo', type: 'sessions' },
+  { time: '14:45', endTime: '15:30', title: 'Ponencias · talleres en curso', type: 'sessions' },
+  { time: '15:30', endTime: '15:45', title: 'Descanso', type: 'break' },
+  { time: '15:45', endTime: '16:25', title: 'Ponencias de cierre', type: 'sessions' },
+  { time: '16:30', endTime: '17:00', title: 'Cierre · Auditorio David Mejía', type: 'event' },
 ];
 
 export const CAMPUS_LOGISTICS = [
   {
-    title: 'Auditorio Principal — Edificio Ad Portas',
+    title: 'Auditorio David Mejía',
     description:
-      'Albergó el Keynote inaugural sobre sistemas multi-agente, la conferencia de agentes de voz en tiempo real y el panel de cierre sobre RAG agéntico y gobernanza.',
+      'Allí se realizó la keynote de las 09:00 y se presentaron las ponencias de Mayra Alejandra Rodríguez, Luis Aviles, Andrés García, Juan Pablo Guerra, Sebastian Gomez, Julián Darío Luna y Andrés Gómez.',
   },
   {
-    title: 'K-Lab y Salas de Ingeniería',
+    title: 'Nexus',
     description:
-      'Los salones del Edificio K y el Edificio B recibieron los tracks de hiperautomatización empresarial con webhooks y pipelines de CI/CD asistidos por IA.',
+      'Allí se presentaron las ponencias de Alexandra Paola Gordillo, Alejandro Cuba, Carlos Daniel Muñoz, Agustin Barrientos, Alfonso Andrés López, Ana Maria Rincon y Carlos Arturo Prieto.',
   },
   {
-    title: 'Laboratorio de Robótica — Edificio C',
+    title: 'Adportas 416 · Salón Workshops 1',
     description:
-      'Espacio donde se realizó la demostración en vivo de visión por computador y Edge AI aplicada a manufactura y agroindustria de la Sabana de Bogotá.',
+      'Allí se realizaron los talleres de Leonardo Del Valle (09:30), Ana Milena Alonso (11:15) y Edwar Diaz (14:00).',
   },
   {
-    title: 'Centro de Cómputo — Edificio E',
+    title: 'Adportas 417 · Salón Workshops 4',
     description:
-      'Sede del taller práctico de cierre en Python, donde 40 participantes construyeron y evaluaron su primer agente de automatización conectado a herramientas reales.',
+      'Allí se realizaron los talleres de Pablo Ardila y Cesar Camilo Lopez (09:30), Jeefry Nicolas Archila (11:15) y Cristian Moreno (14:00).',
+  },
+  {
+    title: 'Adportas 421 · Salón Workshops 2',
+    description:
+      'Allí se realizaron los talleres de Andres Contreras Pereira (09:30), J Zinc (11:15) y Adriana Fernanda Moya (14:00).',
+  },
+  {
+    title: 'Adportas 422 · Salón Workshops 3',
+    description:
+      'Allí se realizaron los talleres de Zaid Pantoja (09:30), Daniel esteban Lopez hernandez (11:15) y Fabian Varela Bonett (14:00).',
   },
 ];
 
 export const RECAP_TIMELINE = [
-  { time: '08:00 a. m.', title: 'Acreditación y Café de Bienvenida' },
-  { time: '09:00 a. m.', title: 'Keynote Inaugural en Ad Portas' },
-  { time: '01:30 p. m.', title: 'Sesiones Técnicas Simultáneas' },
-  { time: '04:30 p. m.', title: 'Workshop Hands-On y Cierre' },
+  { time: '08:30', title: 'Registro de participantes' },
+  { time: '09:00', title: 'Bienvenida & Keynote · Auditorio David Mejía' },
+  { time: '09:30', title: '2 ponencias y 4 talleres simultáneos' },
+  { time: '10:15', title: '2 ponencias · 4 talleres en curso' },
+  { time: '11:00', title: 'Descanso · 15 minutos' },
+  { time: '11:15', title: '2 ponencias y 4 talleres simultáneos' },
+  { time: '12:00', title: '2 ponencias · 4 talleres en curso' },
+  { time: '13:00', title: 'Almuerzo · 1 hora' },
+  { time: '14:00', title: '2 ponencias y 4 talleres simultáneos' },
+  { time: '14:45', title: '2 ponencias · 4 talleres en curso' },
+  { time: '15:30', title: 'Descanso · 15 minutos' },
+  { time: '15:45', title: '2 ponencias de cierre' },
+  { time: '16:30', title: 'Cierre · Auditorio David Mejía' },
 ];

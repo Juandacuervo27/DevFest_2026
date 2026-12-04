@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 const NAV_LINKS = [
   { id: 'resumen', label: 'Resumen' },
   { id: 'conferencias', label: 'Conferencias' },
-  { id: 'speakers', label: 'Ponentes' },
   { id: 'galeria', label: 'Galería' },
   { id: 'campus', label: 'Sede y Campus' },
 ];
@@ -17,7 +16,7 @@ export default function Navegacion({ activeTab, onNavigate }) {
         <button
           type="button"
           className="brand brand-button"
-          aria-label="Ir al resumen de DevFest Sabana 2026"
+          aria-label="Ir al resumen de DevFest Bogotá 2026"
           onClick={() => {
             onNavigate('resumen');
             setMenuOpen(false);
@@ -30,7 +29,7 @@ export default function Navegacion({ activeTab, onNavigate }) {
             <i className="dot dot-green" />
           </span>
           <span className="brand-text">
-            <strong>DevFest</strong> <span className="brand-year">Sabana 2026</span>
+            <strong>DevFest</strong> <span className="brand-year">Bogotá 2026</span>
           </span>
         </button>
 
@@ -52,7 +51,7 @@ export default function Navegacion({ activeTab, onNavigate }) {
         </nav>
 
         <div className="nav-actions">
-          <span className="edition-pill">Edición 2026 · Realizada</span>
+          <span className="edition-pill">Nuestra crónica · SENA</span>
 
           <button
             type="button"

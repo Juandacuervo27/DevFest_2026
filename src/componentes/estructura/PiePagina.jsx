@@ -4,7 +4,6 @@ import { EVENT_INFO } from '../../datos/evento';
 const FOOTER_LINKS = [
   { id: 'resumen', label: 'Resumen' },
   { id: 'conferencias', label: 'Conferencias' },
-  { id: 'speakers', label: 'Ponentes' },
   { id: 'galeria', label: 'Galería' },
   { id: 'campus', label: 'Sede y Campus' },
 ];
@@ -22,12 +21,12 @@ export default function PiePagina({ onNavigate }) {
               <i className="dot dot-green" />
             </span>
             <span className="brand-text">
-              <strong>DevFest</strong> <span className="brand-year">Sabana 2026</span>
+              <strong>DevFest</strong> <span className="brand-year">Bogotá 2026</span>
             </span>
           </div>
           <p className="footer-note">
-            Memoria del encuentro realizado en la {EVENT_INFO.university} ({EVENT_INFO.city}) el{' '}
-            {EVENT_INFO.date} junto a {EVENT_INFO.organizer}.
+            Nuestra crónica de {EVENT_INFO.title}: asistimos como grupo del SENA a la jornada
+            realizada en la {EVENT_INFO.university} ({EVENT_INFO.city}) el {EVENT_INFO.date}.
           </p>
         </div>
 
@@ -37,7 +36,9 @@ export default function PiePagina({ onNavigate }) {
               {link.label}
             </button>
           ))}
-          <a href={`mailto:${EVENT_INFO.email}`}>{EVENT_INFO.email}</a>
+          <a href={EVENT_INFO.officialUrl} target="_blank" rel="noreferrer">
+            Consultar sitio oficial
+          </a>
         </div>
       </div>
     </footer>

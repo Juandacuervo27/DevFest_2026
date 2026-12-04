@@ -757,16 +757,14 @@ input {
   font-size: 1rem;
 }
 
-.program-stats,
-.speaker-stats {
+.program-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-bottom: 2rem;
 }
 
-.program-stats article,
-.speaker-stats article {
+.program-stats article {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
@@ -776,18 +774,177 @@ input {
   border-radius: var(--radius-md);
 }
 
-.program-stats strong,
-.speaker-stats strong {
+.program-stats strong {
   color: #93c5fd;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1.7rem;
   line-height: 1;
 }
 
-.program-stats span,
-.speaker-stats span {
+.program-stats span {
   color: var(--text-muted);
   font-size: 0.86rem;
+}
+
+.attended-sessions {
+  margin: 3rem 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid rgba(66, 133, 244, 0.32);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, rgba(66, 133, 244, 0.1), rgba(52, 168, 83, 0.06)),
+    var(--surface);
+}
+
+.attended-sessions-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.attended-sessions-header .section-title {
+  margin-bottom: 0.55rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+}
+
+.attended-sessions-header p,
+.attended-notes-hint {
+  max-width: 760px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.attended-sessions-count {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(66, 133, 244, 0.4);
+  border-radius: 999px;
+  color: #bfdbfe;
+  background: rgba(66, 133, 244, 0.12);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.attended-notes-hint {
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+}
+
+.attended-sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.attended-session-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--theme-color);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.attended-session-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.attended-session-body .conf-card-top {
+  margin-bottom: 0.7rem;
+}
+
+.attended-session-body .conf-title {
+  font-size: 1.05rem;
+}
+
+.attended-session-meta {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.attended-session-meta span {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.attended-session-meta svg {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+}
+
+.attended-session-note {
+  flex-grow: 1;
+  margin-bottom: 0.9rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.attended-session-speakers {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.attended-session-speakers .conf-speaker {
+  align-items: center;
+}
+
+.attended-session-speakers .conf-speaker small {
+  display: block;
+}
+
+.attended-details-button {
+  align-self: flex-start;
+  margin-bottom: 0.85rem;
+}
+
+.attended-reflection {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.attended-reflection summary {
+  color: #93c5fd;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.attended-reflection label {
+  display: block;
+  margin: 0.75rem 0 0.35rem;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+}
+
+.attended-reflection textarea {
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--bg-alt);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.attended-reflection textarea:focus {
+  border-color: #4285f4;
+  outline: 2px solid rgba(66, 133, 244, 0.2);
 }
 
 .program-themes {
@@ -838,6 +995,49 @@ input {
   flex-direction: column;
   gap: 1rem;
   margin-bottom: 2rem;
+}
+
+.agenda-secondary-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.room-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.room-filter select {
+  max-width: min(60vw, 320px);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.room-filter option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.itinerary-toggle span {
+  display: inline-grid;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.7);
+  font-size: 0.75rem;
 }
 
 .track-filters {
@@ -896,6 +1096,104 @@ input {
   color: var(--text);
   font-size: 0.94rem;
   outline: none;
+}
+
+.storage-message {
+  margin: -1rem 0 1.5rem;
+  color: #fca5a5;
+  font-size: 0.86rem;
+}
+
+.agenda-time-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 2rem;
+}
+
+.agenda-time-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.agenda-time-link:hover {
+  border-color: var(--blue);
+  background: rgba(66, 133, 244, 0.12);
+}
+
+.agenda-time-link time,
+.agenda-marker time,
+.agenda-time-heading time {
+  font-family: 'JetBrains Mono', monospace;
+  color: #93c5fd;
+  white-space: nowrap;
+}
+
+.agenda-time-link.is-marker span {
+  color: var(--text-muted);
+}
+
+.agenda-time-group {
+  scroll-margin-top: 100px;
+  margin-bottom: 2.5rem;
+}
+
+.agenda-time-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.agenda-time-heading h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.agenda-time-heading > span {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.agenda-time-heading small {
+  color: var(--text-muted);
+}
+
+.agenda-marker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  scroll-margin-top: 100px;
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(66, 133, 244, 0.3);
+  border-radius: 12px;
+  background: rgba(66, 133, 244, 0.08);
+}
+
+.agenda-marker.is-break {
+  border-color: rgba(251, 188, 4, 0.32);
+  background: rgba(251, 188, 4, 0.07);
+}
+
+.agenda-marker.is-break time {
+  color: var(--yellow);
+}
+
+.agenda-marker strong {
+  color: var(--text-soft);
+  font-size: 0.9rem;
 }
 
 /* Conferences Grid */
@@ -968,9 +1266,10 @@ input {
   font-family: 'JetBrains Mono', monospace;
 }
 
-.conf-level {
+.conf-duration {
   font-size: 0.78rem;
   color: #93c5fd;
+  white-space: nowrap;
 }
 
 .conf-title {
@@ -1017,6 +1316,16 @@ input {
   gap: 0.65rem;
 }
 
+.conf-speakers {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.1rem 0 0.9rem;
+}
+
+.conf-speakers:empty {
+  display: none;
+}
+
 .conf-speaker strong {
   display: block;
   font-size: 0.86rem;
@@ -1025,6 +1334,54 @@ input {
 .conf-speaker small {
   color: var(--text-muted);
   font-size: 0.76rem;
+}
+
+.conf-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.save-session-button {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-session-button:hover,
+.save-session-button.is-saved {
+  border-color: var(--green);
+  color: #86efac;
+  background: rgba(52, 168, 83, 0.1);
+}
+
+.session-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.8rem;
+  margin: 0.15rem 0 0.9rem;
+}
+
+.session-resources a {
+  color: #93c5fd;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.session-resources a:hover {
+  color: #bfdbfe;
+  text-decoration: underline;
 }
 
 .conf-room {
@@ -1048,91 +1405,22 @@ input {
   justify-items: center;
 }
 
-/* Speakers */
-.speakers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 1.25rem;
-}
-
-.speaker-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.speaker-card-body {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  flex-grow: 1;
-}
-
-.speaker-name {
-  font-size: 1.08rem;
-  margin-bottom: 0.15rem;
-}
-
 .speaker-role {
   font-size: 0.85rem;
   color: #93c5fd;
   font-weight: 600;
 }
 
-.speaker-org {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
 .speaker-bio {
   font-size: 0.9rem;
   color: var(--text-soft);
-  flex-grow: 1;
 }
 
-.speaker-talk {
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.7rem 0.85rem;
-  font-size: 0.84rem;
+.modal-resources {
+  margin: 0 0 1.3rem;
 }
 
-.speaker-talk span {
-  display: block;
-  color: var(--text-muted);
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.speaker-program-callout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  padding: 1.5rem;
-  background: linear-gradient(120deg, rgba(66, 133, 244, 0.12), var(--surface));
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-}
-
-.speaker-program-callout .section-eyebrow {
-  margin-bottom: 0.25rem;
-}
-
-.speaker-program-callout h3 {
-  margin-bottom: 0.35rem;
-  font-size: 1.2rem;
-}
-
-.speaker-program-callout p {
-  color: var(--text-muted);
+.modal-resources > strong {
   font-size: 0.9rem;
 }
 
@@ -1342,10 +1630,38 @@ input {
   border: 0;
 }
 
+.campus-photo-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.campus-photo-button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: -3px;
+}
+
+.campus-photo-button .photo-slot-img {
+  transition: transform 0.35s ease;
+}
+
+.campus-photo-button:hover .photo-slot-img,
+.campus-photo-button:focus-visible .photo-slot-img {
+  transform: scale(1.035);
+}
+
 .campus-photo-card figcaption {
   padding: 0.9rem 1rem;
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+.campus-map-link {
+  margin-top: 1rem;
 }
 
 .logistics-grid {
@@ -1512,41 +1828,23 @@ input {
   margin-bottom: 1.3rem;
 }
 
-.modal-section {
-  margin-bottom: 1.2rem;
+.modal-session-details {
+  margin-bottom: 1.3rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
 }
 
-.modal-section h4 {
-  font-size: 0.94rem;
-  color: #93c5fd;
-  margin-bottom: 0.55rem;
+.modal-session-details h4 {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
 }
 
-.learning-list {
-  list-style: none;
-  padding: 0;
+.modal-session-details p {
   margin: 0;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.learning-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
   color: var(--text-soft);
-  font-size: 0.92rem;
-}
-
-.learning-list svg {
-  color: var(--green);
-  margin-top: 3px;
-  flex-shrink: 0;
-}
-
-.modal-prereq {
-  color: var(--text-muted);
-  font-size: 0.91rem;
+  line-height: 1.65;
 }
 
 .modal-speaker-box {
@@ -1687,11 +1985,6 @@ input {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .speaker-program-callout {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .gallery-lightbox {
     width: calc(100vw - 1rem);
     max-height: 96vh;
@@ -1719,8 +2012,15 @@ input {
 }
 
 @media (max-width: 560px) {
-  .program-stats,
-  .speaker-stats {
+  .program-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .attended-sessions-header {
+    flex-direction: column;
+  }
+
+  .attended-sessions-grid {
     grid-template-columns: 1fr;
   }
 

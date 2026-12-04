@@ -1,6 +1,6 @@
-# DevFest Sabana 2026
+# DevFest Bogotá 2026
 
-Sitio informativo de DevFest Sabana 2026, creado con React y Vite. Presenta el programa, los ponentes, la galería y la información del campus.
+Crónica de DevFest Bogotá 2026 narrada en primera persona plural por estudiantes del SENA que asistimos como parte de nuestra ficha. El sitio reúne la agenda de 27 sesiones, recursos, fotografías y recuerdos del campus.
 
 ## Requisitos
 
@@ -46,7 +46,6 @@ src/
 └── paginas/            # Una página por cada pestaña
     ├── Conferencias.jsx
     ├── Galeria.jsx
-    ├── Ponentes.jsx
     ├── Resumen.jsx
     └── SedeCampus.jsx
 ```

@@ -21,27 +21,27 @@ export default function Resumen({ onNavigate }) {
         <div className="hero-content">
           <div className="hero-badge">
             <SparkIcon size={15} />
-            <span>Memoria Oficial · {EVENT_INFO.organizer}</span>
+            <span>{EVENT_INFO.edition}</span>
           </div>
 
           <h1 className="hero-title">
-            Así se vivió <span className="gradient-text">DevFest 2026</span>
+            Así vivimos <span className="gradient-text">{EVENT_INFO.title}</span>
             <br />
-            Automatización con IA en la{' '}
+            Una jornada de aprendizaje que compartimos en la{' '}
             <span className="underline-accent">Universidad de La Sabana</span>
           </h1>
 
           <p className="hero-subtitle">
-            El pasado {EVENT_INFO.date}, el Campus Puente del Común en Chía, Colombia, reunió a
-            desarrolladores, investigadores y estudiantes en una jornada dedicada a agentes
-            autónomos, orquestación de flujos inteligentes, DevOps con IA y Edge AI industrial.
+            El {EVENT_INFO.date} asistimos a DevFest Bogotá como parte de nuestra ficha del SENA.
+            En esta crónica reunimos la agenda, los espacios que recorrimos y algunos momentos de la
+            jornada.
           </p>
 
           <div className="hero-meta">
             <div className="meta-chip">
               <CalendarIcon size={17} />
               <span>
-                Realizado el {EVENT_INFO.date} · {EVENT_INFO.timeRange}
+                {EVENT_INFO.date} · {EVENT_INFO.timeRange}
               </span>
             </div>
             <div className="meta-chip">
@@ -58,78 +58,61 @@ export default function Resumen({ onNavigate }) {
               className="btn btn-primary"
               onClick={() => onNavigate('conferencias')}
             >
-              <span>Explorar Conferencias Realizadas</span>
+              <span>Repasar la agenda</span>
               <ArrowRightIcon size={16} />
             </button>
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={() => onNavigate('speakers')}
+              onClick={() => onNavigate('galeria')}
             >
-              Conocer a los Ponentes
+              Ver las fotos que tomamos
             </button>
           </div>
         </div>
 
-        <aside className="hero-panel" aria-label="Balance de la edición 2026">
+        <aside className="hero-panel" aria-label="Agenda de DevFest Bogotá 2026">
           <div className="panel-header">
             <span className="panel-status panel-status-done">
-              <span className="done-dot" /> Edición Finalizada
+              <span className="done-dot" /> Jornada realizada
             </span>
-            <span className="panel-code">SABANA // NOV-2026</span>
+            <span className="panel-code">SENA + BOGOTÁ // 2026</span>
           </div>
 
           <div className="recap-box">
-            <p className="countdown-label">Balance general del encuentro</p>
+            <p className="countdown-label">La jornada en cifras</p>
             <div className="recap-stats-grid">
-              <div className="count-cell">
-                <strong>650+</strong>
-                <span>Asistentes</span>
-              </div>
-              <div className="count-cell">
-                <strong>7</strong>
-                <span>Sesiones</span>
-              </div>
-              <div className="count-cell">
-                <strong>4</strong>
-                <span>Auditorios</span>
-              </div>
-              <div className="count-cell">
-                <strong>10h</strong>
-                <span>Jornada</span>
-              </div>
+              {HIGHLIGHTS.map((item) => (
+                <div key={item.shortLabel} className="count-cell">
+                  <strong>{item.number}</strong>
+                  <span>{item.shortLabel}</span>
+                </div>
+              ))}
             </div>
           </div>
 
           <div className="pipeline-card">
-            <p className="pipeline-title">Ejes temáticos que se presentaron</p>
+            <p className="pipeline-title">Así fue la agenda</p>
             <ul className="pipeline-list">
               <li>
                 <span className="node-dot" style={{ background: '#4285F4' }} />
                 <div>
-                  <strong>Agentes &amp; Tool Calling</strong>
-                  <small>Orquestación multi-agente y voz multimodal en vivo</small>
+                  <strong>15 ponencias · 30–40 min</strong>
+                  <small>09:00–16:25 · Auditorio David Mejía y Nexus</small>
                 </div>
               </li>
               <li>
                 <span className="node-dot" style={{ background: '#34A853' }} />
                 <div>
-                  <strong>Hiperautomatización</strong>
-                  <small>Flujos con n8n, webhooks y RAG agéntico regulado</small>
+                  <strong>12 talleres · 90 min</strong>
+                  <small>09:30–15:30 · Salones Adportas</small>
                 </div>
               </li>
               <li>
                 <span className="node-dot" style={{ background: '#FBBC04' }} />
                 <div>
-                  <strong>DevOps Autónomo</strong>
-                  <small>CI/CD inteligente, testing y diagnóstico de incidentes</small>
-                </div>
-              </li>
-              <li>
-                <span className="node-dot" style={{ background: '#EA4335' }} />
-                <div>
-                  <strong>Edge AI Industrial</strong>
-                  <small>Visión por computador aplicada en la Sabana de Bogotá</small>
+                  <strong>Descansos</strong>
+                  <small>11:00–11:15 y 15:30–15:45</small>
                 </div>
               </li>
             </ul>
@@ -137,7 +120,7 @@ export default function Resumen({ onNavigate }) {
         </aside>
       </div>
 
-      <section id="sobre" className="container highlights-strip" aria-label="Cifras del evento realizado">
+      <section id="sobre" className="container highlights-strip" aria-label="Cifras de la jornada">
         {HIGHLIGHTS.map((item) => (
           <div key={item.label} className="highlight-card">
             <span className="highlight-number">{item.number}</span>
@@ -151,11 +134,10 @@ export default function Resumen({ onNavigate }) {
     <section className="section event-story">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">La experiencia</span>
+          <span className="section-eyebrow">Lo que compartimos</span>
           <h2 className="section-title">Tecnología, aprendizaje y comunidad</h2>
           <p className="section-description">
-            Una mirada a algunos de los espacios y momentos que hicieron parte de DevFest Sabana
-            2026.
+            Estas son algunas de las imágenes que reunimos de DevFest Bogotá 2026.
           </p>
         </div>
 

@@ -5,8 +5,8 @@ import { GALLERY_PHOTOS } from '../datos/galeria';
 
 const PHOTO_FILTERS = [
   { id: 'todas', label: 'Todas', collection: null },
-  { id: 'devfest', label: 'DevFest', collection: 'devfest' },
-  { id: 'universidad', label: 'Universidad', collection: 'universidad' },
+  { id: 'charlas', label: 'Conferencias', collection: 'charlas' },
+  { id: 'comunidad', label: 'Comunidad', collection: 'comunidad' },
 ];
 
 export default function Galeria() {
@@ -57,8 +57,12 @@ export default function Galeria() {
       <section id="galeria" className="section section-alt">
         <div className="container">
           <div className="section-header">
-            <span className="section-eyebrow">Galería Fotográfica</span>
-            <h2 className="section-title">Momentos de DevFest Sabana 2026</h2>
+            <span className="section-eyebrow">Fotos del evento</span>
+            <h2 className="section-title">Momentos de DevFest Bogotá 2026</h2>
+            <p className="section-description">
+              Estas son algunas de las conferencias y momentos de comunidad que fotografiamos durante
+              la jornada.
+            </p>
           </div>
 
           <div className="gallery-filters" role="group" aria-label="Filtrar fotografías">
